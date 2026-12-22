@@ -5,7 +5,7 @@ Endpoint used by the cloud voice: `wss://api.openai.com/v1/realtime?model=gpt-re
 ## 1. Build and offline checks (no key, no network)
 
 ```
-cd <path>/say-this-menubar-v4
+cd <path>/say-this
 swift build
 swift run SayCoreCheck     # expect ALL PASS (includes mock Realtime protocol, cancel, timeout, fallback)
 swift run SayThis
@@ -27,7 +27,7 @@ Needs a key created in the OpenAI dashboard (owner does this in his own browser)
 4. Start a long phrase, press Stop: audio cuts at once. Press Mute mid-phrase: same.
 5. Turn Wi-Fi off, Return: built-in voice speaks after the timeout, nothing repeats.
 6. Check the OpenAI usage page for cost of the run. Remove the key and delete or disable it in the dashboard afterwards.
-7. Confirm the key is in no file: `grep -r "sk-" ~/Library/Preferences/ 2>/dev/null` should find nothing from Say This. The key lives only in the login Keychain item `SayThis` / `openai-api-key`.
+7. Audit the storage path in source or use a dummy key in a disposable macOS user for an inspection. Do not search unrelated Preferences or reveal the actual Keychain value. The key is stored in the login Keychain item `SayThis` / `openai-api-key`.
 
 ## 4. Package
 
@@ -35,7 +35,14 @@ Needs a key created in the OpenAI dashboard (owner does this in his own browser)
 bash scripts/package.sh
 ```
 
-Fill in the "Tested" lines of `dist/BUILD-INFO.txt` honestly. Intel stays NOT TESTED unless run on an Intel Mac. Do not publish before the owner's final review.
+For a normal public binary that does not require an **Open Anyway** override, package with a Developer ID Application identity and a configured Apple notarization Keychain profile. These values refer to credentials configured locally; never commit private keys, passwords, or notarization credentials:
+
+```sh
+SAYTHIS_SIGN_IDENTITY='Developer ID Application: <name> (<team id>)' \
+SAYTHIS_NOTARY_PROFILE='<local profile name>' bash scripts/package.sh
+```
+
+The notarization mode intentionally submits the app to Apple and verifies the stapled ticket before producing artifacts. It does not upload anything to GitHub. Verify a freshly downloaded copy on a second Mac or clean user account before publishing: unpack, check SHA-256 and signing, launch without bypassing Gatekeeper, perform the offline test above. Fill in the "Tested" lines of `dist/BUILD-INFO.txt` honestly. Intel stays NOT TESTED unless run on an Intel Mac. Do not publish before the owner's final review.
 
 ## 5. Beta3 candidate: focused Mac QA (no real key needed unless marked)
 
