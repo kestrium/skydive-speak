@@ -85,9 +85,9 @@ struct SettingsView: View {
                     Button("Retry Keychain access") { model.retryKeychain() }
                         .accessibilityIdentifier("retry-keychain-button")
                 }
-                Text("macOS may ask once, the first time cloud voice speaks after a new version is installed, to let Say This use the saved key. Choose Always Allow to avoid repeats for that version. Built-in voice and these settings never read the key.")
+                Text("macOS may ask once, the first time cloud voice speaks after a new version is installed, to let Skydive Speak use the saved key. Choose Always Allow to avoid repeats for that version. Built-in voice and these settings never read the key.")
                     .font(.caption).foregroundColor(.secondary)
-                Text("Say This is unofficial and not affiliated with OpenAI, Skydive or Apple. Create your own key in your OpenAI dashboard, ideally a project key made only for this app.")
+                Text("Skydive Speak is unofficial and not affiliated with OpenAI, Skydive or Apple. Create your own key in your OpenAI dashboard, ideally a project key made only for this app.")
                     .font(.caption).foregroundColor(.secondary)
             }
             .padding(16)

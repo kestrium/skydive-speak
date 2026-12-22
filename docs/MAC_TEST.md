@@ -5,10 +5,10 @@ Endpoint used by the cloud voice: `wss://api.openai.com/v1/realtime?model=gpt-re
 ## 1. Build and offline checks (no key, no network)
 
 ```
-cd <path>/say-this-menubar-v4
+cd <path>/skydive-speak
 swift build
 swift run SayCoreCheck     # expect ALL PASS (includes mock Realtime protocol, cancel, timeout, fallback)
-swift run SayThis
+swift run SkydiveSpeak
 ```
 
 Confirm the built-in voice works with cloud off, Preview mode, Stop and Mute.
@@ -27,7 +27,7 @@ Needs a key created in the OpenAI dashboard (owner does this in his own browser)
 4. Start a long phrase, press Stop: audio cuts at once. Press Mute mid-phrase: same.
 5. Turn Wi-Fi off, Return: built-in voice speaks after the timeout, nothing repeats.
 6. Check the OpenAI usage page for cost of the run. Remove the key and delete or disable it in the dashboard afterwards.
-7. Confirm the key is in no file: `grep -r "sk-" ~/Library/Preferences/ 2>/dev/null` should find nothing from Say This. The key lives only in the login Keychain item `SayThis` / `openai-api-key`.
+7. Audit the storage path in source or use a dummy key in a disposable macOS user. Do not search unrelated Preferences or reveal actual Keychain values. The original login Keychain item `SayThis` / `openai-api-key` is deliberately retained after the rename.
 
 ## 4. Package
 
@@ -42,10 +42,10 @@ Fill in the "Tested" lines of `dist/BUILD-INFO.txt` honestly. Intel stays NOT TE
 Build and offline checks first (`swift build`, `swift run SayCoreCheck` must print ALL PASS).
 
 Keyboard and menu
-1. Launch. In the Say this field press Cmd+V, Cmd+C, Cmd+X, Cmd+A, Cmd+Z: no beep, text behaves.
+1. Launch. In the Skydive Speak field press Cmd+V, Cmd+C, Cmd+X, Cmd+A, Cmd+Z: no beep, text behaves.
 2. Voice settings, click the key field, Cmd+V a throwaway string (use a fake `sk-proj-test123`): it pastes as dots. Click "Paste key from clipboard": same result. Clear the clipboard first and click it: shows "The clipboard has no text."
-3. Menubar: icon is a speech bubble with dots, dark and light menubar, hover shows "Say This"; VoiceOver reads "Say This".
-4. Close the panel (Cmd+W), then menubar > Show Say this: the text field has focus (type immediately).
+3. Menubar: icon is a speech bubble with dots, dark and light menubar, hover shows "Skydive Speak"; VoiceOver reads "Skydive Speak".
+4. Close the panel (Cmd+W), then menubar > Show Skydive Speak: the text field has focus (type immediately).
 
 Speed (built-in, no key)
 5. Set 0.8x, press Play sample, then 1.0x, then 1.25x. Time the same sentence with a stopwatch or count words per minute; confirm 0.8x clearly slower and 1.25x clearly faster, voice pitch unchanged. Record the approximate ratios (the local mapping is an estimate).
@@ -57,7 +57,7 @@ Status and fallback
 9. Settings window: shrink it, everything stays reachable by scrolling; on a small display it fits the screen.
 
 Latency probe (local, free, no key)
-10. `SAYTHIS_PROBE=1 swift run SayThis 2>probe.txt` then run the fake-key step 8 and open `probe.txt`: expect `phrase_start`, `ws_open_returned` (and failure). Only names and milliseconds appear, never text or key.
+10. `SKYDIVE_SPEAK_PROBE=1 swift run SkydiveSpeak 2>probe.txt` then run the fake-key step 8 and open `probe.txt`: expect `phrase_start`, `ws_open_returned` (and failure). Only names and milliseconds appear, never text or key.
 
 Live, with the owner's own key (spends a little; owner-approved only)
 11. Cloud sample at 1.0x, then 1.25x and 0.8x: audible speed change? If speed is ignored or the request errors, report it. Compare `probe.txt` marks (`phrase_start`, `ws_open_returned`, `events_sent`, `first_audio_delta`, `first_audio_scheduled`) to see whether the delay is connection setup, the model, or playback.
@@ -74,7 +74,7 @@ Setup: the Mac that already has the beta2/beta3 key saved. Do not delete or re-s
 5. Denial path: on a fresh launch, answer Deny on the prompt. Press Return 3 times. **Expected: no repeat prompts, built-in voice speaks, notice says cloud voice was skipped.** Open Voice settings: "Retry Keychain access" appears. Click it, press Return: one prompt again.
 6. Stop and Mute while a prompt is showing, then dismiss it: the queued phrase must not speak afterwards.
 7. In Keychain Access confirm the item `SayThis` / `openai-api-key` still exists and its Access Control was not changed to "all applications". Do not reveal the value.
-8. `codesign -dv --verbose=2 "Say This.app" 2>&1 | grep -E "Identifier|Signature|CDHash"` on beta2 vs beta4: ad-hoc, different CDHash. That identity change is why one prompt after upgrading is normal.
+8. `codesign -dv --verbose=2 "Skydive Speak.app" 2>&1 | grep -E "Identifier|Signature|CDHash"` on the installed new build versus the older app: ad-hoc, different CDHash. That identity change is why one prompt after upgrading is normal.
 9. Free fake-key regression: save `sk-proj-test123`, cloud on, Return: built-in voice plus "key rejected" notice, at most one prompt.
 
 ## 7. Patch 05 follow-up (race, no-interaction lookup, offline during a prompt)

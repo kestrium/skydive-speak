@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             backing: .buffered,
             defer: false
         )
-        panel.title = "Say this"
+        panel.title = "Skydive Speak"
         panel.contentView = host
         panel.isFloatingPanel = true
         panel.level = .floating
@@ -25,18 +25,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.center()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let img = NSImage(systemSymbolName: "ellipsis.bubble.fill", accessibilityDescription: "Say This") {
+        if let img = NSImage(systemSymbolName: "ellipsis.bubble.fill", accessibilityDescription: "Skydive Speak") {
             img.isTemplate = true
             statusItem.button?.image = img
         } else {
             statusItem.button?.title = "Say"
         }
-        statusItem.button?.setAccessibilityLabel("Say This")
-        statusItem.button?.toolTip = "Say This"
+        statusItem.button?.setAccessibilityLabel("Skydive Speak")
+        statusItem.button?.toolTip = "Skydive Speak"
         let menu = NSMenu()
         menu.delegate = self
-        menu.addItem(withTitle: "About Say This", action: #selector(showAbout), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "Show Say this", action: #selector(showPanel), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "About Skydive Speak", action: #selector(showAbout), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "Show Skydive Speak", action: #selector(showPanel), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Voice settings...", action: #selector(showSettings), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Stop speaking", action: #selector(stopSpeaking), keyEquivalent: "").target = self
         muteItem = menu.addItem(withTitle: "Mute", action: #selector(toggleMute), keyEquivalent: "")
@@ -55,10 +55,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let main = NSMenu()
 
         let appItem = NSMenuItem()
-        let appMenu = NSMenu(title: "Say This")
-        appMenu.addItem(withTitle: "About Say This", action: #selector(showAbout), keyEquivalent: "").target = self
+        let appMenu = NSMenu(title: "Skydive Speak")
+        appMenu.addItem(withTitle: "About Skydive Speak", action: #selector(showAbout), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Say This", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Skydive Speak", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
 
@@ -104,7 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 backing: .buffered,
                 defer: false
             )
-            w.title = "Say this: voice settings"
+            w.title = "Skydive Speak: voice settings"
             w.contentView = NSHostingView(rootView: SettingsView(model: model))
             w.isReleasedWhenClosed = false
             w.level = .floating
@@ -122,7 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         )
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Say This",
+            .applicationName: "Skydive Speak",
             .credits: credits,
         ])
     }

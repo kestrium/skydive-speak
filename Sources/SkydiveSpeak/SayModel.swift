@@ -22,7 +22,7 @@ final class SayModel: ObservableObject {
     private let defaults = SayDefaults()
     private let keyStore: KeychainSecretStore
     private let keys: KeyCache
-    private let sayQueue = DispatchQueue(label: "say-this.say")
+    private let sayQueue = DispatchQueue(label: "skydive-speak.say")
     /// Main thread only. Orders phrases while a cloud phrase may wait on the Keychain.
     private var gate = PhraseGate()
     private let box = ConfigBox()

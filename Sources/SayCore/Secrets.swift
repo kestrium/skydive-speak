@@ -114,6 +114,7 @@ public struct SecItemBackend: KeychainBackend {
     private let service: String
     private let account: String
 
+    // Preserve the original service name so rebranding does not orphan saved keys.
     public init(service: String = "SayThis", account: String = "openai-api-key") {
         self.service = service
         self.account = account

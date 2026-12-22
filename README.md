@@ -1,10 +1,12 @@
-# Say This
+# Skydive Speak
 
 **A voice box for Skydive.**
 
-Say This is a small menubar app for macOS. It gives you a floating text box: type or paste something, press Return, and your Mac says it out loud. The box is a plain text field, so tools like Skydive can click into it, type, and press Return to speak.
+Previously called Say This.
 
-Say This is an unofficial, independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI, Skydive or Apple. (The optional cloud voice uses the OpenAI API with your own key, but this project is not an OpenAI product.) Those names belong to their owners and are used here only to say what the app works with.
+Skydive Speak is a small menubar app for macOS. It gives you a floating text box: type or paste something, press Return, and your Mac says it out loud. The box is a plain text field, so tools like Skydive can click into it, type, and press Return to speak.
+
+Skydive Speak is an unofficial, independent project. It is not affiliated with, endorsed by, or sponsored by OpenAI, Skydive or Apple. (The optional cloud voice uses the OpenAI API with your own key, but this project is not an OpenAI product.) Those names belong to their owners and are used here only to say what the app works with.
 
 ## What it does
 
@@ -29,15 +31,19 @@ Say This is an unofficial, independent project. It is not affiliated with, endor
 Requires macOS 13 or later.
 
 1. Download the ZIP and `SHA256.txt` from this repository's Releases page.
-2. Check the file: in Terminal run `shasum -a 256 SayThis-*.zip` and compare the result with `SHA256.txt`. If they differ, do not open it.
-3. Unzip it and drag **Say This** into Applications.
-4. The app is **not notarized by Apple** (it has no paid Apple Developer ID behind it; it is only ad-hoc signed). macOS may block the first launch. If you trust the download:
-   - Double-click Say This and click Done on the warning.
-   - Open System Settings > Privacy & Security, scroll to Security, and click **Open Anyway** next to the Say This message.
+2. Check the file: in Terminal run `shasum -a 256 SkydiveSpeak-*.zip` and compare the result with `SHA256.txt`. If they differ, do not open it.
+3. Unzip it and drag **Skydive Speak** into Applications.
+4. This build is **not notarized by Apple**; it is ad-hoc signed, not Developer ID signed. macOS may block the first launch. If you trust the download:
+   - Double-click Skydive Speak and click Done on the warning.
+   - Open System Settings > Privacy & Security, scroll to Security, and click **Open Anyway** next to the Skydive Speak message.
    - Confirm with your password or Touch ID.
 
    This approves this one app. It does not turn off any macOS protection. Do not do it for a copy you do not trust.
-5. A speech-bubble icon (three dots) appears in the menubar and the "Say this" panel opens. Type, press Return. If the panel is closed, use the menubar icon > Show Say this.
+5. A speech-bubble icon (three dots) appears in the menubar and the "Skydive Speak" panel opens. Type, press Return. If the panel is closed, use the menubar icon > Show Skydive Speak.
+
+## Upgrading from Say This
+
+Quit the old Say This app and move it out of Applications before installing Skydive Speak. The bundle identifier, preference domain and existing Keychain item remain unchanged, so saved settings and the optional voice key carry over. Because the app is ad-hoc signed, macOS may ask once on first cloud-voice use after installing the new build. The built-in voice remains available without a key. Older release downloads retain their original filenames, and older repository links redirect to this renamed repository.
 
 ## Using it
 
@@ -45,7 +51,7 @@ Requires macOS 13 or later.
 - **Speaking speed:** one slider from 0.8x to 1.25x (default 1.0x, remembered between launches). It applies to the built-in voice and the OpenAI cloud voice, and to both sample buttons, from the next phrase on.
 - The panel shows which voice is in use: "built-in (offline)" or "OpenAI cloud (AI-generated)", plus any fallback notice.
 - Copy and paste work with the usual Cmd+C, Cmd+V, Cmd+X, Cmd+A. The key field also has a "Paste key from clipboard" button that reads the clipboard only when you click it.
-- Better voices are free from Apple: System Settings > Accessibility > Spoken Content > System Voice > Manage Voices. Download an Enhanced or Premium voice, then press Refresh list in Say This. The app never downloads voices itself.
+- Better voices are free from Apple: System Settings > Accessibility > Spoken Content > System Voice > Manage Voices. Download an Enhanced or Premium voice, then press Refresh list in Skydive Speak. The app never downloads voices itself.
 - **Cloud voice (optional):** create your own key in your OpenAI dashboard, paste it into Voice settings, save it, then turn on the cloud toggle. Best practice: make a separate project just for this app, give it a spend limit, and create a key inside that project. The key only needs permission to call models (the "Model capabilities: Request" permission); OpenAI documents no narrower Realtime-only restriction.
 - Shortcuts: Stop is Cmd+. and Mute is Shift+Cmd+M.
 
@@ -63,12 +69,12 @@ Honest summary of what has and has not been checked:
 You do not need this if you use the download above. You need Xcode or the Xcode Command Line Tools.
 
 ```
-git clone https://github.com/maverick-jackson/say-this.git
-cd say-this
+git clone https://github.com/maverick-jackson/skydive-speak.git
+cd skydive-speak
 swift build
 swift run SayCoreCheck   # runs the checks, should end with ALL PASS
-swift run SayThis        # starts the app
-bash scripts/package.sh  # builds Say This.app and a ZIP with a checksum in dist/
+swift run SkydiveSpeak        # starts the app
+bash scripts/package.sh  # builds Skydive Speak.app and a ZIP with a checksum in dist/
 ```
 
 `package.sh` ad-hoc signs the app. It does not use a Developer ID and does not notarize.

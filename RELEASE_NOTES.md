@@ -1,20 +1,19 @@
-# Say This 2.0.0-beta4
+# Skydive Speak 2.0.0-beta5
 
-A small macOS voice box for Skydive. Unofficial and independent.
+Formerly Say This. A small macOS voice box for Skydive, unofficial and independent.
 
 ## What changed
 
-- The app waits until you actually use cloud voice before reading your saved OpenAI key.
-- It remembers the key in memory for the session. If Keychain access is declined, the app falls back to the Mac voice instead of asking on each phrase. Voice Settings has a retry button.
-- Switching to the built-in voice no longer leaves speech waiting for a Keychain prompt. Stop and Mute discard any phrases still waiting.
-- macOS may still ask once on the first cloud phrase after you install a new ad-hoc-signed build. The built-in voice does not need a key.
+- The project, app display name, floating panel, menu bar, settings, executable product command, repository and new download filenames now use **Skydive Speak**.
+- The existing bundle identifier, preferences and Keychain item are preserved. Quit and replace the old Say This app when upgrading; macOS may ask once when cloud voice is first used in this new ad-hoc-signed build. No key is required for the Mac's built-in voice.
+- The beta4 lazy Keychain access, cancellation and fallback fixes are unchanged. Existing releases have not been removed or modified.
 
 ## Download
 
-Requires macOS 13 or later. Download the unnotarized ZIP and `SHA256.txt` from Releases. See the README for the checksum and first-launch steps. No build is needed. Apple silicon and Intel binaries are included, but Intel runtime has not been tested.
+Requires macOS 13 or later. Download the unnotarized ZIP and `SHA256.txt` from Releases and check the checksum using the README instructions. The ZIP includes Apple silicon and Intel binaries; Intel runtime has not been tested.
 
 ## Tests
 
-Core checks on macOS cover lazy reads, concurrent access, fallback after denial, and stopping or switching voices during a simulated prompt. The actual macOS approval dialog and live OpenAI audio were not tested in this build.
+The existing offline core checks cover lazy reads, concurrency, cancellation, and simulated cloud voice failures. The rebrand does not change cloud voice behavior. No live cloud audio or Skydive voice session was started as part of this rebrand.
 
 MIT, copyright (c) 2026 Maverick Jackson.

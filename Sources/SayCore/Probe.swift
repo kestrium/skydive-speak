@@ -2,14 +2,15 @@ import Foundation
 
 /// Local timing marks for one phrase, to see where time to first audio goes.
 /// Records only mark names and milliseconds, never text or keys. Prints to stderr
-/// only when the environment variable SAYTHIS_PROBE=1 is set. No network, no files.
+/// only when SKYDIVE_SPEAK_PROBE=1 (or the legacy SAYTHIS_PROBE=1) is set. No network, no files.
 public final class Probe: @unchecked Sendable {
     public static let shared = Probe()
 
     private let lock = NSLock()
     private var start = Date()
     private var marks: [(name: String, ms: Double)] = []
-    private let printing = ProcessInfo.processInfo.environment["SAYTHIS_PROBE"] == "1"
+    private let printing = ProcessInfo.processInfo.environment["SKYDIVE_SPEAK_PROBE"] == "1" ||
+                           ProcessInfo.processInfo.environment["SAYTHIS_PROBE"] == "1"
 
     public init() {}
 

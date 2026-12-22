@@ -7,7 +7,7 @@ struct SayView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Say this")
+            Text("Skydive Speak")
                 .font(.headline)
                 .accessibilityHidden(true)
 
@@ -16,8 +16,8 @@ struct SayView: View {
                     .textFieldStyle(.roundedBorder)
                     .focused($focused)
                     .onSubmit { model.submit() }
-                    .accessibilityLabel("Say this")
-                    .accessibilityIdentifier("say-this-input")
+                    .accessibilityLabel("Skydive Speak")
+                    .accessibilityIdentifier("say-this-input") // Stable for existing automation.
                 Button("Speak") { model.submit() }
                     .accessibilityLabel("Speak")
                     .accessibilityHint("Speaks the text in the box, same as pressing Return")

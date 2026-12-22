@@ -6,24 +6,24 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION="2.0.0-beta4"
-NAME="SayThis-${VERSION}-unnotarized"
+VERSION="2.0.0-beta5"
+NAME="SkydiveSpeak-${VERSION}-unnotarized"
 
 [ ! -e dist ] || { echo "Refusing to overwrite dist"; exit 1; }
 
 echo "== checks (must pass before packaging)"
 swift build
-swift run SayCoreCheck | tee /tmp/saythis-checks.txt | tail -3
-grep -q "ALL PASS" /tmp/saythis-checks.txt
+swift run SayCoreCheck | tee /tmp/skydive-speak-checks.txt | tail -3
+grep -q "ALL PASS" /tmp/skydive-speak-checks.txt
 
 echo "== release build (universal if the toolchain allows)"
 ARCHS="arm64 x86_64"
-if swift build -c release --product SayThis --arch arm64 --arch x86_64; then
-  BIN="$(swift build -c release --product SayThis --arch arm64 --arch x86_64 --show-bin-path)/SayThis"
+if swift build -c release --product SkydiveSpeak --arch arm64 --arch x86_64; then
+  BIN="$(swift build -c release --product SkydiveSpeak --arch arm64 --arch x86_64 --show-bin-path)/SkydiveSpeak"
 else
   echo "Universal build failed; falling back to host architecture only"
-  swift build -c release --product SayThis
-  BIN="$(swift build -c release --product SayThis --show-bin-path)/SayThis"
+  swift build -c release --product SkydiveSpeak
+  BIN="$(swift build -c release --product SkydiveSpeak --show-bin-path)/SkydiveSpeak"
   ARCHS="$(uname -m) (host only)"
 fi
 BUILT_ARCHS="$(lipo -archs "$BIN")"
@@ -37,7 +37,7 @@ for s in 16 32 128 256 512; do
 done
 
 echo "== bundle"
-APP="dist/Say This.app"
+APP="dist/Skydive Speak.app"
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/SayThis"
@@ -52,14 +52,14 @@ ditto -c -k --keepParent "$APP" "dist/${NAME}.zip"
 (cd dist && shasum -a 256 "${NAME}.zip" > SHA256.txt)
 
 cat > dist/BUILD-INFO.txt <<INFO
-Say This ${VERSION}
+Skydive Speak ${VERSION}
 Built:            $(date -u +"%Y-%m-%d %H:%M UTC") on macOS $(sw_vers -productVersion) ($(uname -m))
 Swift:            $(swift --version 2>&1 | head -1)
 Architectures:    ${BUILT_ARCHS} (requested: ${ARCHS})
 Signing:          ad-hoc ("-"), NOT Developer ID
 Notarized:        NO
 Gatekeeper:       blocks first launch of a downloaded copy until Privacy & Security > Open Anyway
-Checks:           $(tail -1 /tmp/saythis-checks.txt) (swift run SayCoreCheck, run before this build)
+Checks:           $(tail -1 /tmp/skydive-speak-checks.txt) (swift run SayCoreCheck, run before this build)
 Tested on this Mac (fill in by hand after the validation checklist; leave blank if not done):
   - Intel launch:        NOT TESTED unless noted here
   - Apple silicon launch: NOT TESTED unless noted here
