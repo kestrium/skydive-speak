@@ -69,7 +69,7 @@ Honest summary of what has and has not been checked:
 You do not need this if you use the download above. You need Xcode or the Xcode Command Line Tools.
 
 ```
-git clone https://github.com/maverick-jackson/skydive-speak.git
+git clone https://github.com/kestrium/skydive-speak.git
 cd skydive-speak
 swift build
 swift run SayCoreCheck   # runs the checks, should end with ALL PASS
